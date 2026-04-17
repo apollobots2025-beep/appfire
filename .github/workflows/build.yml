@@ -1,0 +1,17 @@
+name: Build APK
+on:
+  repository_dispatch:
+    types: [build_apk]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: Create Web Files
+        run: echo "${{ github.event.client_payload.html_code }}" > index.html
+      - name: Build Android APK
+        uses: simple-pwa/pwa-to-apk@v1.1.0
+        with:
+          url: "https://google.com" # Placeholder, we are using the local index.html
+          name: "GeneratedApp"
